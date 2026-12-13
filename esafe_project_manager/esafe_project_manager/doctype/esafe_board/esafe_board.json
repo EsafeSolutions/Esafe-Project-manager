@@ -1,0 +1,73 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Board",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "fields": [
+    {
+      "fieldname": "project",
+      "fieldtype": "Link",
+      "options": "Project",
+      "reqd": 1,
+      "label": "project"
+    },
+    {
+      "fieldname": "task",
+      "fieldtype": "Link",
+      "options": "Task",
+      "label": "task"
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "label": "company"
+    },
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "label": "title"
+    },
+    {
+      "fieldname": "canvas",
+      "fieldtype": "Code",
+      "options": "JSON",
+      "reqd": 1,
+      "label": "canvas"
+    }
+  ],
+  "field_order": [
+    "project",
+    "task",
+    "company",
+    "title",
+    "canvas"
+  ],
+  "permissions": [
+    {
+      "role": "Projects User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Projects Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    }
+  ]
+}

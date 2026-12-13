@@ -1,0 +1,52 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Evidence",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "track_changes": 1,
+  "istable": 0,
+  "field_order": [
+    "checklist",
+    "item_key",
+    "file",
+    "caption",
+    "request_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "checklist",
+      "label": "Checklist",
+      "fieldtype": "Link",
+      "options": "ESAFE Checklist",
+      "reqd": 1
+    },
+    {
+      "fieldname": "item_key",
+      "label": "Item Key",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "file",
+      "label": "File",
+      "fieldtype": "Link",
+      "options": "File",
+      "reqd": 1
+    },
+    {
+      "fieldname": "caption",
+      "label": "Caption",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "request_key",
+      "label": "Request Key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    }
+  ],
+  "permissions": []
+}

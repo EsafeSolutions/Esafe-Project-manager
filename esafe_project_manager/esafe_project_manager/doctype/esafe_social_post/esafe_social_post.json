@@ -1,0 +1,112 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Social Post",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "fields": [
+    {
+      "fieldname": "project",
+      "fieldtype": "Link",
+      "options": "Project",
+      "reqd": 1,
+      "label": "project"
+    },
+    {
+      "fieldname": "task",
+      "fieldtype": "Link",
+      "options": "Task",
+      "label": "task"
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "label": "company"
+    },
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "label": "title"
+    },
+    {
+      "fieldname": "platform",
+      "fieldtype": "Select",
+      "options": "Instagram\nFacebook\nLinkedIn\nTikTok\nYouTube\nX",
+      "reqd": 1,
+      "label": "platform"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "options": "Draft\nReady\nScheduled\nPublished",
+      "default": "Draft",
+      "reqd": 1,
+      "label": "status"
+    },
+    {
+      "fieldname": "publish_at",
+      "fieldtype": "Datetime",
+      "label": "publish at"
+    },
+    {
+      "fieldname": "caption",
+      "fieldtype": "Long Text",
+      "label": "caption"
+    },
+    {
+      "fieldname": "script",
+      "fieldtype": "Long Text",
+      "label": "script"
+    },
+    {
+      "fieldname": "asset_url",
+      "fieldtype": "Small Text",
+      "label": "asset url"
+    },
+    {
+      "fieldname": "published_url",
+      "fieldtype": "Small Text",
+      "label": "published url"
+    }
+  ],
+  "field_order": [
+    "project",
+    "task",
+    "company",
+    "title",
+    "platform",
+    "status",
+    "publish_at",
+    "caption",
+    "script",
+    "asset_url",
+    "published_url"
+  ],
+  "permissions": [
+    {
+      "role": "Projects User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Projects Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    }
+  ]
+}

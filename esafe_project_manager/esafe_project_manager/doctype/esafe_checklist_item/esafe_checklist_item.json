@@ -1,0 +1,64 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Checklist Item",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "track_changes": 1,
+  "istable": 1,
+  "field_order": [
+    "item_key",
+    "label",
+    "category",
+    "required",
+    "photo_required",
+    "result",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "item_key",
+      "label": "Item Key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "label",
+      "label": "Label",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "category",
+      "label": "Category",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "required",
+      "label": "Required",
+      "fieldtype": "Check",
+      "default": 1
+    },
+    {
+      "fieldname": "photo_required",
+      "label": "Photo Required",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "result",
+      "label": "Result",
+      "fieldtype": "Select",
+      "options": "Pending\nPass\nFail\nN/A",
+      "default": "Pending",
+      "reqd": 1
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": []
+}

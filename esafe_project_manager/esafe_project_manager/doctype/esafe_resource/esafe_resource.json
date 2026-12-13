@@ -1,0 +1,124 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Resource",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "track_changes": 1,
+  "istable": 0,
+  "field_order": [
+    "display_name",
+    "company",
+    "user",
+    "employee_id",
+    "department",
+    "enabled",
+    "timezone",
+    "daily_hours",
+    "working_days",
+    "work_start",
+    "work_end",
+    "exceptions"
+  ],
+  "fields": [
+    {
+      "fieldname": "display_name",
+      "label": "Display Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "user",
+      "label": "User",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 0
+    },
+    {
+      "fieldname": "employee_id",
+      "label": "Employee Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "department",
+      "label": "Department",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": 1
+    },
+    {
+      "fieldname": "timezone",
+      "label": "Timezone",
+      "fieldtype": "Data",
+      "default": "Asia/Colombo",
+      "reqd": 1
+    },
+    {
+      "fieldname": "daily_hours",
+      "label": "Daily Hours",
+      "fieldtype": "Float",
+      "default": 8,
+      "reqd": 1
+    },
+    {
+      "fieldname": "working_days",
+      "label": "Working Days",
+      "fieldtype": "Data",
+      "default": "0,1,2,3,4",
+      "reqd": 1
+    },
+    {
+      "fieldname": "work_start",
+      "label": "Work Start",
+      "fieldtype": "Data",
+      "default": "09:00",
+      "reqd": 1
+    },
+    {
+      "fieldname": "work_end",
+      "label": "Work End",
+      "fieldtype": "Data",
+      "default": "17:00",
+      "reqd": 1
+    },
+    {
+      "fieldname": "exceptions",
+      "label": "Exceptions",
+      "fieldtype": "Table",
+      "options": "ESAFE Availability"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Projects Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Projects User",
+      "read": 1,
+      "report": 1
+    }
+  ]
+}

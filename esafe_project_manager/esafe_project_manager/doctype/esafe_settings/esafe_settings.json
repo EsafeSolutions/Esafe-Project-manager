@@ -1,0 +1,11 @@
+{
+ "doctype":"DocType","name":"ESAFE Settings","module":"ESAFE Project Manager","issingle":1,"engine":"InnoDB",
+ "field_order":["enable_ai","ai_model","api_key","provider_notice"],
+ "fields":[
+  {"fieldname":"enable_ai","label":"Enable OpenAI project planning","fieldtype":"Check","default":"0"},
+  {"fieldname":"ai_model","label":"OpenAI model ID","fieldtype":"Data","description":"Choose a model supporting Responses API structured outputs. No provider call is made while AI is disabled."},
+  {"fieldname":"api_key","label":"OpenAI API key","fieldtype":"Password"},
+  {"fieldname":"provider_notice","label":"Data sent to provider","fieldtype":"HTML","options":"<p>AI generation sends the entered project brief and planning dates to OpenAI. Draft creation is separate from project creation. Keys stay on the server.</p>"}
+ ],
+ "permissions":[{"role":"System Manager","read":1,"write":1,"create":1}]
+}

@@ -1,0 +1,22 @@
+[project]
+name = "esafe_project_manager"
+description = "ESAFE project workspace and AI planning for ERPNext"
+readme = "README.md"
+authors = [{name = "ESAFE"}]
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = ["Pillow>=11.1.0,<13", "tzdata>=2025.1"]
+
+[build-system]
+requires = ["flit_core>=3.9,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "esafe_project_manager"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,126 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Appointment",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "track_changes": 1,
+  "istable": 0,
+  "field_order": [
+    "project",
+    "task",
+    "company",
+    "resource",
+    "title",
+    "start_local",
+    "end_local",
+    "timezone",
+    "start_utc",
+    "end_utc",
+    "status",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "project",
+      "label": "Project",
+      "fieldtype": "Link",
+      "options": "Project",
+      "reqd": 1
+    },
+    {
+      "fieldname": "task",
+      "label": "Task",
+      "fieldtype": "Link",
+      "options": "Task",
+      "reqd": 0
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "resource",
+      "label": "Resource",
+      "fieldtype": "Link",
+      "options": "ESAFE Resource",
+      "reqd": 1
+    },
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "start_local",
+      "label": "Start Local",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_local",
+      "label": "End Local",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "timezone",
+      "label": "Timezone",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "start_utc",
+      "label": "Start Utc",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "end_utc",
+      "label": "End Utc",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Scheduled\nCompleted\nCancelled",
+      "default": "Scheduled",
+      "reqd": 1
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "Projects User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "Projects Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    }
+  ]
+}

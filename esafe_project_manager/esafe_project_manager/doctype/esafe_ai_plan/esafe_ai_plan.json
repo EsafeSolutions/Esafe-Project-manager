@@ -1,0 +1,18 @@
+{
+ "doctype":"DocType","name":"ESAFE AI Plan","module":"ESAFE Project Manager","autoname":"hash","engine":"InnoDB","track_changes":1,
+ "field_order":["title","company","engine","status","brief","plan_json","project"],
+ "fields":[
+  {"fieldname":"title","label":"Title","fieldtype":"Data","reqd":1},
+  {"fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":1},
+  {"fieldname":"engine","label":"Engine","fieldtype":"Select","options":"Template\nOpenAI","reqd":1},
+  {"fieldname":"status","label":"Status","fieldtype":"Select","options":"Draft\nApplied","default":"Draft","read_only":1},
+  {"fieldname":"brief","label":"Brief","fieldtype":"Small Text"},
+  {"fieldname":"plan_json","label":"Plan JSON","fieldtype":"Code","options":"JSON","reqd":1},
+  {"fieldname":"project","label":"Created project","fieldtype":"Link","options":"Project","read_only":1}
+ ],
+ "permissions":[
+  {"role":"Projects User","read":1,"create":1,"write":1,"if_owner":1},
+  {"role":"Projects Manager","read":1,"create":1,"write":1,"if_owner":1},
+  {"role":"System Manager","read":1,"create":1,"write":1,"if_owner":1}
+ ]
+}

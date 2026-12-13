@@ -1,0 +1,5 @@
+{
+  "name": "esafe-project-manager",
+  "private": true,
+  "scripts": {"postinstall": "npm --prefix frontend ci", "build": "npm --prefix frontend run build", "dev": "npm --prefix frontend run dev"}
+}

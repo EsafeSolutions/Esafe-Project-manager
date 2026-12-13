@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.env*
+!.env.example
+frontend/dist/
+playwright-report/
+test-results/
+.tools/
+
+
+# Local reference clones and preserved repository history
+/research/
+/.codex-backups/

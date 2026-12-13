@@ -1,0 +1,16 @@
+{
+  "doctype":"DocType","name":"ESAFE Handover","module":"ESAFE Project Manager","autoname":"hash","engine":"InnoDB","allow_rename":0,
+  "field_order":["source_key","source_doctype","source_name","source_modified","source_status","target_doctype","target_name","project","company"],
+  "fields":[
+    {"fieldname":"source_key","label":"Original source fingerprint","fieldtype":"Data","reqd":1,"read_only":1},
+    {"fieldname":"source_doctype","label":"Source type","fieldtype":"Link","options":"DocType","reqd":1,"read_only":1},
+    {"fieldname":"source_name","label":"Source record","fieldtype":"Dynamic Link","options":"source_doctype","reqd":1,"read_only":1},
+    {"fieldname":"source_modified","label":"Reviewed source revision","fieldtype":"Datetime","reqd":1,"read_only":1},
+    {"fieldname":"source_status","label":"Source status at handover","fieldtype":"Data","read_only":1},
+    {"fieldname":"target_doctype","label":"Target type","fieldtype":"Link","options":"DocType","reqd":1,"read_only":1},
+    {"fieldname":"target_name","label":"Target record","fieldtype":"Dynamic Link","options":"target_doctype","reqd":1,"read_only":1},
+    {"fieldname":"project","label":"Delivery project","fieldtype":"Link","options":"Project","reqd":1,"read_only":1},
+    {"fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":1,"read_only":1}
+  ],
+  "permissions":[]
+}

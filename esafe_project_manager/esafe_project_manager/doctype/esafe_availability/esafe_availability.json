@@ -1,0 +1,29 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Availability",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "track_changes": 1,
+  "istable": 1,
+  "field_order": [
+    "day",
+    "hours"
+  ],
+  "fields": [
+    {
+      "fieldname": "day",
+      "label": "Day",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "hours",
+      "label": "Hours",
+      "fieldtype": "Float",
+      "reqd": 1
+    }
+  ],
+  "permissions": []
+}
