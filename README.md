@@ -2,7 +2,13 @@
 
 The Git repository root is the installable Frappe app root: `pyproject.toml`, `frontend/`, and the `esafe_project_manager/` Python package are siblings. Open `C:\Files\Esafe-Project-manager` in GitHub Desktop. Local `research/` clones and `.codex-backups/` are excluded from commits. Do not initialize a separate Git repository inside the Python package.
 
-Development foundation for the [full development plan](docs/DEVELOPMENT_PLAN.md): an ERPNext project workspace with project/task management, reviewed AI planning, CRM/Helpdesk handovers, employee scheduling, inspection checklists and creative planning. Version 0.3.0 is not the full replacement release.
+Development foundation for the [full development plan](docs/DEVELOPMENT_PLAN.md): an ERPNext project workspace with project/task management, reviewed AI planning, CRM/Helpdesk handovers, employee scheduling, inspection checklists and creative planning. Version 0.4.0 is not the full replacement release.
+
+Version 0.3.1 fixes optional GET filters that were sent as literal `undefined`/`null` names on installed Frappe sites. Unfiltered operation pages and project links with no selected task now omit these filters. Application CSS/JS URLs include the release version so upgrades request the new assets. See the [live installation check](docs/INSTALLATION_CHECK.md) for what was observed and what still needs deployment and testing.
+
+Version 0.3.2 includes that board fix and restores existing ERPNext task visibility. My Tasks combines native ToDo assignments with ESAFE ownership. All accessible tasks lists permitted existing work, with project/search filters, completed-task visibility and pagination; standalone tasks can also be opened. No assignment migration or owner backfill is required. Native Task/ToDo permissions remain in force. The local patch must be committed, pushed and deployed before the live site changes.
+
+Version 0.4.0 opens Tasks on **All accessible tasks**, including completed work, and adds opt-in personal Google Calendar connections. Select up to 50 tasks per action or add a task from its details. Chosen tasks become private all-day events in the connected Google account's primary calendar, with one-way title/status/date updates from ESAFE. See [Google Calendar setup](docs/GOOGLE_CALENDAR.md). Deployment, migration, administrator OAuth setup and each user's consent are required; no live Google connection has been verified here.
 
 ## Implemented
 
@@ -22,8 +28,9 @@ Development foundation for the [full development plan](docs/DEVELOPMENT_PLAN.md)
 - Project/task planning boards with movable notes, images, video/reference links, task tags, scripts and basic spreadsheet formulas.
 - Social content workflow and publishing agenda, with manual publishing and permalink tracking.
 - Separate Google Drive folder links for projects and tasks.
+- Per-user Google Calendar authorization, selected task links, background updates, sync status, event removal and disconnect controls.
 
-See [operations setup and behavior](docs/OPERATIONS.md) for permissions, exact feature boundaries, sharing, attachment privacy and staging steps. Boards save revisions rather than merging edits live; documents and tables are intentionally limited. Social publishing, Google API synchronization and HRMS leave synchronization are not implemented.
+See [operations setup and behavior](docs/OPERATIONS.md) for permissions, exact feature boundaries, sharing, attachment privacy and staging steps. Boards save revisions rather than merging edits live; documents and tables are intentionally limited. Social publishing, Google Drive API synchronization and HRMS leave synchronization are not implemented.
 
 ## CRM and Helpdesk handovers
 
@@ -119,8 +126,8 @@ docs/design/               Design reference and UI verification notes
 
 ## Current boundaries
 
-The complete development plan remains the product scope. This slice does not implement remote-site connectors, automatic background conversion, multiple delivery targets per source, the collaboration suite, appointments, resource calendars, WhatsApp, chatbot, script execution, migration or replacement-app removal. Existing native task dependencies are preserved; the task drawer does not yet edit them. Board movement uses the task editor rather than drag and drop. My Tasks uses the ESAFE accountable owner field, not every legacy ToDo assignment.
+The complete development plan remains the product scope. This slice does not implement remote-site connectors, automatic background conversion, multiple delivery targets per source, live collaborative editing, WhatsApp, chatbot, script execution, legacy-app data migration or replacement-app removal. Existing native task dependencies are preserved; the task drawer does not yet edit them. Project kanban movement uses the task editor rather than drag and drop. My Tasks combines native ToDo assignments with the ESAFE accountable owner.
 
-Lists are intentionally bounded: 100 projects, 500 tasks per project, 500 My Tasks records, and 100 picker entries. The UI reports the task/project limits. Production pagination, more comprehensive per-action UI capability controls, draft resumption, queues for long AI requests, usage accounting, broader access tests and exact version certification remain follow-up work. Dates in this slice are day-level; the appointment/time-zone scheduling engine is later scope.
+Project/detail lists remain bounded: 100 projects, 500 tasks per project, and 100 picker entries. The Tasks page uses server pagination, 100 tasks per page; personal calendar selection is limited to 50 per action and 500 linked tasks per user. Broader project/picker pagination, more comprehensive per-action UI capability controls, draft resumption, queues for long AI requests, usage accounting, broader access tests and exact version certification remain follow-up work. Google task events use day-level dates; employee appointments use the separate timezone-aware scheduling engine.
 
 No upstream application code has been copied into this slice. The original source-app adoption/license decisions in the final plan still apply before later consolidation. No old app has been uninstalled and no production data has been migrated or changed.

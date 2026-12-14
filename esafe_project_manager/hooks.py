@@ -15,6 +15,8 @@ add_to_apps_screen = [{
     "has_permission": "esafe_project_manager.api.can_access",
 }]
 website_route_rules = [{"from_route": "/esafe/<path:app_path>", "to_route": "esafe"}]
+scheduler_events = {"cron": {"*/15 * * * *": ["esafe_project_manager.calendar.schedule_sync"]}}
+ignore_links_on_delete = ["ESAFE Calendar Task"]
 permission_query_conditions = {
     "ESAFE AI Plan": "esafe_project_manager.permissions.plan_query",
 }
@@ -36,5 +38,6 @@ permission_query_conditions["File"] = "esafe_project_manager.operations.protecte
 doc_events = {
     "File": {"validate": "esafe_project_manager.operations.validate_file", "on_trash": "esafe_project_manager.operations.protect_file_delete"},
     "Project": {"validate": "esafe_project_manager.operations.validate_drive_field"},
-    "Task": {"validate": "esafe_project_manager.operations.validate_drive_field"},
+    "Task": {"validate": "esafe_project_manager.operations.validate_drive_field",
+             "on_update": "esafe_project_manager.calendar.task_changed"},
 }

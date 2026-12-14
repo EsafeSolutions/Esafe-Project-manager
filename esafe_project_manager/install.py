@@ -31,3 +31,6 @@ def setup():
         # Empty identities are NULL, permitting resources without a login or HRMS.
         frappe.db.add_unique("ESAFE Resource", ["user"], constraint_name="esafe_resource_user")
         frappe.db.add_unique("ESAFE Resource", ["employee_id"], constraint_name="esafe_resource_employee")
+    if frappe.db.exists("DocType", "ESAFE Calendar Task"):
+        frappe.db.add_unique("ESAFE Calendar Task", ["connection", "task"],
+                             constraint_name="esafe_calendar_task_unique")

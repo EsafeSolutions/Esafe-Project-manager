@@ -48,7 +48,7 @@ function cancel() {
 </script>
 <template>
   <section class="workspace-links">
-    <div class="inline-actions">
+    <div v-if="project" class="inline-actions">
       <router-link :to="{ path: '/schedule', query }">Schedule</router-link
       ><router-link :to="{ path: '/appointments', query }">Appointments</router-link
       ><router-link :to="{ path: '/checklists', query }">Checklists</router-link

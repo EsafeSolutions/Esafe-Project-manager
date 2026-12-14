@@ -1,0 +1,13 @@
+{
+ "doctype":"DocType", "name":"ESAFE Calendar Connection", "module":"ESAFE Project Manager",
+ "autoname":"hash", "engine":"InnoDB", "allow_rename":0,
+ "field_order":["user","enabled","google_subject","google_email","refresh_token"],
+ "fields":[
+  {"fieldname":"user","label":"User","fieldtype":"Link","options":"User","reqd":1,"unique":1},
+  {"fieldname":"enabled","label":"Enabled","fieldtype":"Check","default":"1"},
+  {"fieldname":"google_subject","label":"Google Account ID","fieldtype":"Data","reqd":1},
+  {"fieldname":"google_email","label":"Google Email","fieldtype":"Data","reqd":1},
+  {"fieldname":"refresh_token","label":"Refresh Token","fieldtype":"Password","hidden":1,"reqd":1}
+ ],
+ "permissions":[]
+}

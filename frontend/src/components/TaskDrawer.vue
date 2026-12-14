@@ -6,6 +6,7 @@ import { api, session } from '../api'
 import { statuses, statusLabel } from '../domain'
 import HandoverLinks from './HandoverLinks.vue'
 import WorkspaceLinks from './WorkspaceLinks.vue'
+import CalendarTools from './CalendarTools.vue'
 const props = defineProps<{ project: string; task?: Task }>(),
   emit = defineEmits<{ close: []; saved: [] }>()
 const dialog = ref<HTMLDialogElement>(),
@@ -58,7 +59,8 @@ async function submit() {
           <X :size="21" />
         </button>
       </header>
-      <HandoverLinks v-if="task" target-type="Task" :name="task.name" />
+      <HandoverLinks v-if="task && project" target-type="Task" :name="task.name" />
+      <CalendarTools v-if="task" :tasks="[task.name]" compact />
       <WorkspaceLinks
         v-if="task"
         :project="project"

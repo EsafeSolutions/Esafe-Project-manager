@@ -1,3 +1,28 @@
+.tasks-page .view-toolbar {
+  flex-wrap: wrap;
+}
+.tasks-page .checkbox-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  margin: 0;
+}
+.tasks-page .checkbox-label input {
+  width: 15px;
+  margin: 0;
+}
+.tasks-page .view-toolbar .search-field {
+  margin-left: 0;
+  flex: 1 1 200px;
+}
+.tasks-page .view-toolbar > select {
+  max-width: 100%;
+  min-width: 0;
+  width: auto;
+  flex: 1 1 220px;
+}
 .eyebrow {
   font-size: 10px;
   font-weight: 700;
@@ -1169,4 +1194,55 @@
     flex: 1;
     min-width: 0;
   }
+}
+.calendar-tools {
+  background: #fff;
+  border: 1px solid var(--border, #e4e6ed);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+.calendar-tools.compact {
+  margin: 16px 0;
+  padding: 14px;
+}
+.calendar-tools .helper-text {
+  margin: 10px 0;
+}
+.calendar-tools code {
+  white-space: normal;
+}
+.calendar-confirm {
+  padding: 12px;
+  margin: 12px 0;
+  background: #f5f3ff;
+  border-radius: 8px;
+}
+.calendar-link-list {
+  margin-top: 20px;
+}
+.calendar-linked-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e4e6ed;
+  padding: 12px 0;
+}
+.calendar-linked-task p {
+  margin: 5px 0;
+}
+.tasks-page .task-table th.task-select,
+.tasks-page .task-table td.task-select {
+  width: 38px;
+  padding-right: 0;
+}
+.tasks-page .task-table th:nth-child(2) {
+  width: 50%;
+}
+.task-select input {
+  width: 16px;
+  height: 16px;
+  accent-color: #6750d8;
 }

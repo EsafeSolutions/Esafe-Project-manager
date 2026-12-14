@@ -26,6 +26,14 @@ class TestESAFEResource(IntegrationTestCase):
     def appointment(self, **changes):
         return {"project": self.project["name"], "task": self.task["name"], "resource": self.resource["name"], "title": "Review", "status": "Scheduled", "start_local": "2026-12-14T09:00", "end_local": "2026-12-14T10:00", **changes}
 
+    def test_existing_native_assignment_appears_without_esafe_owner(self):
+        from frappe.desk.form import assign_to
+        assign_to.add({"assign_to": ["Administrator"], "doctype": "Task", "name": self.task["name"],
+                       "description": "Native assignment regression", "notify": 0})
+        self.assertFalse(frappe.db.get_value("Task", self.task["name"], "esafe_owner"))
+        self.assertIn(self.task["name"], [r["name"] for r in api.my_tasks()])
+        self.assertIn(self.task["name"], [r["name"] for r in api.list_tasks(scope="all", project=self.project["name"])["tasks"]])
+
     def test_native_controller_blocks_overlap_and_cancel_releases_time(self):
         first = operations.save_record("appointment", self.appointment())
         doc = frappe.get_doc({"doctype": "ESAFE Appointment", "company": self.company, **self.appointment()})

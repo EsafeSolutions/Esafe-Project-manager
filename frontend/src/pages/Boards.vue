@@ -50,13 +50,16 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    ;[boards.value, projects.value] = await Promise.all([
+    const [boardResult, projectResult] = await Promise.allSettled([
       operations.list('board', {
         project: project.value || undefined,
         task: typeof route.query.task === 'string' ? route.query.task : undefined,
       }),
       api.projects(),
     ])
+    if (projectResult.status === 'fulfilled') projects.value = projectResult.value
+    if (boardResult.status === 'rejected') throw boardResult.reason
+    boards.value = boardResult.value
     const target = boards.value.find((b) => b.name === route.query.board)
     if (target) await open(target)
   } catch (e) {
@@ -72,8 +75,12 @@ async function open(r: OpRecord, force = false) {
     return
   }
   try {
-    board.value = await operations.get('board', r.name)
-    tasks.value = (await api.detail(r.project)).tasks
+    const [loaded, detail] = await Promise.all([
+      operations.get('board', r.name),
+      api.detail(r.project),
+    ])
+    board.value = loaded
+    tasks.value = detail.tasks
     selected.value = ''
     dirty.value = false
     await router.replace({ query: { ...route.query, board: r.name } })
@@ -232,7 +239,12 @@ function removeCard() {
         <Plus :size="18" />New board
       </button>
     </div>
-    <div v-if="error" class="error-box" role="alert">{{ error }}</div>
+    <div v-if="error" class="error-box" role="alert">
+      {{ error }}
+      <button class="button" :disabled="loading || dirty" @click="load">
+        Retry loading boards
+      </button>
+    </div>
     <p v-if="message" class="scope-note" role="status">{{ message }}</p>
     <div class="ops-toolbar">
       <label class="inline-filter"

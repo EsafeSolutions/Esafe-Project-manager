@@ -22,7 +22,7 @@ const error = ref(''),
   route = useRoute()
 const links = [
   { to: '/projects', label: 'Projects', icon: Layers },
-  { to: '/tasks', label: 'My Tasks', icon: CircleCheck },
+  { to: '/tasks', label: 'Tasks', icon: CircleCheck },
   { to: '/schedule', label: 'Team schedule', icon: CalendarDays },
   { to: '/appointments', label: 'Appointments', icon: CalendarClock },
   { to: '/checklists', label: 'Checklists', icon: ClipboardCheck },

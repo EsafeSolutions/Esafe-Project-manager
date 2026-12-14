@@ -1,0 +1,15 @@
+{
+ "doctype":"DocType", "name":"ESAFE Calendar Task", "module":"ESAFE Project Manager",
+ "autoname":"hash", "engine":"InnoDB", "allow_rename":0,
+ "field_order":["connection","task","task_created_on","sync_status","synced_hash","last_synced","last_error"],
+ "fields":[
+  {"fieldname":"connection","label":"Connection","fieldtype":"Link","options":"ESAFE Calendar Connection","reqd":1},
+  {"fieldname":"task","label":"Task","fieldtype":"Link","options":"Task","reqd":1},
+  {"fieldname":"task_created_on","label":"Task Created On","fieldtype":"Datetime","reqd":1},
+  {"fieldname":"sync_status","label":"Sync Status","fieldtype":"Select","options":"Queued\nSynced\nPaused\nError","default":"Queued"},
+  {"fieldname":"synced_hash","label":"Synced Content Hash","fieldtype":"Data"},
+  {"fieldname":"last_synced","label":"Last Synced","fieldtype":"Datetime"},
+  {"fieldname":"last_error","label":"Last Error","fieldtype":"Small Text"}
+ ],
+ "permissions":[]
+}

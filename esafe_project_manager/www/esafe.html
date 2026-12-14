@@ -4,11 +4,11 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ESAFE Project Manager</title>
   <link rel="icon" href="/assets/esafe_project_manager/logo.svg">
-  <link rel="stylesheet" href="/assets/esafe_project_manager/frontend/app.css">
+  <link rel="stylesheet" href="/assets/esafe_project_manager/frontend/app.css?v={{ asset_version }}">
 </head>
 <body>
   <div id="app"></div>
   <script>window.esafeBoot = {csrfToken: {{ csrf_token | tojson }}, mode: "frappe"};</script>
-  <script type="module" src="/assets/esafe_project_manager/frontend/app.js"></script>
+  <script type="module" src="/assets/esafe_project_manager/frontend/app.js?v={{ asset_version }}"></script>
 </body>
 </html>

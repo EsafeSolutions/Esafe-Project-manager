@@ -4,7 +4,7 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils import getdate, strip_html
+from frappe.utils import cint, getdate, strip_html
 
 from esafe_project_manager.planning import PRIORITIES, STATUSES, text, validate_plan
 
@@ -57,6 +57,7 @@ def _project(doc):
 def _task(doc):
     row = {field: doc.get(field) for field in TASK_FIELDS}
     row["description"] = _plain(row["description"])
+    row["project"] = row["project"] or ""
     return row
 
 
@@ -108,12 +109,68 @@ def project_detail(name):
             "can_write": project.has_permission("write")}
 
 
+def _assigned_task_names(include_completed=False):
+    """Native ToDo assignments supplement ESAFE ownership; both reads retain permissions."""
+    if not frappe.has_permission("ToDo", "read"):
+        return [], False
+    try:
+        rows = frappe.get_list("ToDo", filters={"reference_type": "Task",
+            "allocated_to": frappe.session.user,
+            "status": ["in", ["Open", "Closed"] if include_completed else ["Open"]]},
+            fields=["reference_name", "status"], limit_page_length=0)
+    except frappe.PermissionError:
+        frappe.clear_messages()
+        return [], False
+    assigned = {r.get("reference_name") for r in rows if r.get("status") == "Open" and r.get("reference_name")}
+    closed = {r.get("reference_name") for r in rows if r.get("status") == "Closed" and r.get("reference_name")}
+    if closed:
+        # A manually closed/unassigned ToDo must not keep an active task in My Tasks.
+        assigned.update(frappe.get_list("Task", filters={"name": ["in", sorted(closed)],
+            "status": ["in", ["Completed", "Cancelled"]]}, pluck="name", limit_page_length=0))
+    return sorted(assigned), True
+
+
+@frappe.whitelist()
+def list_tasks(scope="mine", project=None, search=None, include_completed=0, start=0, page_length=100):
+    require_access()
+    if scope not in {"mine", "all"}:
+        frappe.throw(_("Choose My Tasks or All accessible tasks."))
+    try:
+        start, page_length = int(start), int(page_length)
+        if start < 0 or not 1 <= page_length <= 500:
+            raise ValueError
+    except (ValueError, TypeError):
+        frappe.throw(_("Choose a valid task page and page size (1–500)."))
+    filters, or_filters = {}, []
+    if project:
+        _read("Project", project)
+        filters["project"] = project
+    try:
+        search = text(search or "", "Task search", 200)
+    except ValueError as exc:
+        frappe.throw(str(exc))
+    if search:
+        filters["subject"] = ["like", "%" + search + "%"]
+    if not cint(include_completed):
+        filters["status"] = ["not in", ["Completed", "Cancelled"]]
+    native_assignments = True
+    if scope == "mine":
+        assigned, native_assignments = _assigned_task_names(bool(cint(include_completed)))
+        or_filters = [["esafe_owner", "=", frappe.session.user]]
+        if assigned:
+            or_filters.append(["name", "in", assigned])
+    # No get_all/ignore_permissions: assignment is a filter, never a permission grant.
+    tasks = frappe.get_list("Task", filters=filters, or_filters=or_filters, fields=TASK_FIELDS,
+        order_by="exp_end_date asc, modified desc, name asc", limit_start=start,
+        limit_page_length=page_length + 1)
+    return {"tasks": [_task(row) for row in tasks[:page_length]], "has_more": len(tasks) > page_length,
+            "start": start, "page_length": page_length, "native_assignments_available": native_assignments}
+
+
 @frappe.whitelist()
 def my_tasks():
-    require_access()
-    tasks = frappe.get_list("Task", filters={"esafe_owner": frappe.session.user},
-                            fields=TASK_FIELDS, order_by="exp_end_date asc", limit_page_length=500)
-    return [_task(row) for row in tasks]
+    # Keep the dashboard's array contract while including existing native assignments.
+    return list_tasks(include_completed=1, page_length=500)["tasks"]
 
 
 @frappe.whitelist(methods=["POST"])

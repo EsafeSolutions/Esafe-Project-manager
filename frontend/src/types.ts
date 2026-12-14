@@ -31,6 +31,13 @@ export interface Task {
   modified: string
 }
 export type TaskInput = Omit<Task, 'name' | 'modified' | 'project'>
+export interface TaskPage {
+  tasks: Task[]
+  has_more: boolean
+  start: number
+  page_length: number
+  native_assignments_available: boolean
+}
 export type ProjectInput = Pick<
   Project,
   'project_name' | 'company' | 'customer' | 'notes' | 'expected_start_date' | 'expected_end_date'

@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import type { Boot, Draft, Plan, Project, ProjectInput, Task, TaskInput } from './types'
+import type { Boot, Draft, Plan, Project, ProjectInput, Task, TaskInput, TaskPage } from './types'
 import { sampleBoot, sampleData } from './sample'
 import { templatePlan, validatePlan } from './domain'
 export const isPreview = window.esafeBoot?.mode !== 'frappe'
@@ -22,6 +22,12 @@ export async function call<T>(
   namespace = 'api',
 ): Promise<T> {
   const path = `/api/method/esafe_project_manager.${namespace}.${method}`
+  // Optional filters must be absent, rather than literal "undefined" / "null" record names.
+  const query = new URLSearchParams(
+    Object.entries(args)
+      .filter(([, value]) => value !== undefined && value !== null)
+      .map(([key, value]) => [key, String(value)]),
+  )
   const options: RequestInit = {
     credentials: 'same-origin',
     headers: {
@@ -30,9 +36,7 @@ export async function call<T>(
     },
   }
   const response = await fetch(
-    mutation
-      ? path
-      : path + '?' + new URLSearchParams(Object.entries(args).map(([k, v]) => [k, String(v)])),
+    mutation ? path : path + '?' + query,
     mutation ? { ...options, method: 'POST', body: JSON.stringify(args) } : options,
   )
   const data = await response.json().catch(() => ({}))
@@ -86,6 +90,34 @@ export const api = {
     return isPreview
       ? readDB().tasks.filter((t) => t.esafe_owner === sampleBoot.user)
       : call('my_tasks')
+  },
+  async listTasks(
+    filters: {
+      scope?: 'mine' | 'all'
+      project?: string
+      search?: string
+      include_completed?: number
+      start?: number
+      page_length?: number
+    } = {},
+  ): Promise<TaskPage> {
+    if (!isPreview) return call('list_tasks', filters)
+    const start = filters.start || 0,
+      page_length = filters.page_length || 100
+    const tasks = readDB().tasks.filter(
+      (t) =>
+        (filters.scope === 'all' || t.esafe_owner === sampleBoot.user) &&
+        (!filters.project || t.project === filters.project) &&
+        (!filters.search || t.subject.toLowerCase().includes(filters.search.toLowerCase())) &&
+        (filters.include_completed || !['Completed', 'Cancelled'].includes(t.status)),
+    )
+    return {
+      tasks: tasks.slice(start, start + page_length),
+      has_more: tasks.length > start + page_length,
+      start,
+      page_length,
+      native_assignments_available: true,
+    }
   },
   async createProject(data: ProjectInput): Promise<Project> {
     if (!isPreview) return call('create_project', { data }, true)

@@ -1,6 +1,6 @@
 # ESAFE development slice verification
 
-Verified on 11 December 2026 for ESAFE 0.3.0. This is a local development result, not production or Frappe compatibility certification.
+Local checks updated on 14 December 2026 for ESAFE 0.4.0. This is not production or full Frappe compatibility certification. The [live installation check](INSTALLATION_CHECK.md) records the installed-site defect, local patch, missing Helpdesk and remaining validation. The v0.4.0 patch includes v0.3.2 and has not been deployed to or verified on the live site.
 
 Rechecked on 13 December 2026 after moving the installable app to the Git repository root at `C:\Files\Esafe-Project-manager`: production build, 25 frontend tests, 50 Python tests and all 13 DocType controller/schema checks passed. The outer Git history and original plan were preserved; the former nested app repository was backed up locally under the ignored `.codex-backups/` directory. Research clones and local dependencies are excluded from the staged app files. No live Frappe installation was performed.
 
@@ -9,16 +9,29 @@ Rechecked on 13 December 2026 after moving the installable app to the Git reposi
 | Check | Result |
 | --- | --- |
 | Vue TypeScript checking and Vite production build | Passed; compiled assets included |
-| Browser-side validation, handovers, operations, boards and formulas | 25 Vitest tests passed |
-| Server planning, handover and operations rules and mocked-service behavior | 50 Python unittest tests passed |
-| Python syntax, DocType controllers and schema field ordering | Passed for 43 Python files and 13 DocTypes |
+| Browser-side validation, handovers, operations, boards, calendar preview and installed request transport | 37 Vitest tests passed |
+| Server planning, handover, operations, task listing and calendar behavior at mocked boundaries | 77 Python unittest tests passed |
+| Python syntax, DocType controllers and schema field ordering | Passed for 50 Python files and 15 DocTypes |
 | npm dependency audit | Zero reported vulnerabilities at verification time |
-| Frappe integration tests | 14 tests included, not executed; no bench or database available |
+| Frappe integration tests | 18 tests included, not executed; no bench or database available |
 | Live OpenAI request | Not executed; no configured Frappe provider credentials |
+| Live Google OAuth/calendar requests | Not executed; no configured OAuth client or consent |
 
 Python tests ran with an isolated, official Python 3.12 embeddable runtime in the ignored `.tools` directory. No global Python installation was changed.
 
 Operations photo/timezone tests used official PyPI Pillow and tzdata wheels unpacked into ignored `.tools/vendor`. The app declares these dependencies for installation on the target bench.
+
+## Personal calendar follow-up — 14 December
+
+Tasks now defaults to All accessible tasks with completed work included. Local preview checks covered connecting a fictional account, selecting a task, adding its calendar link, reloading and finding the saved link, rejecting a task without dates, removing and adding its link from the task drawer, and mobile width at 390 × 844 (document width 375; no page-wide overflow). The preview never contacted Google. Browser console contained no errors/warnings during the tested flows. [Calendar preview](design/personal-calendar-desktop.jpg).
+
+Calendar tests exercise session-bound OAuth state, replay/cancellation, PKCE, partial consent, account-switch prevention, token-safe responses/errors, atomic permission checks before writes, per-user link isolation, batch limits, duplicate HTTP retry recovery, stable IDs on task rename, reused task names, preservation of unrelated Google event fields, owner-scoped worker reads, revoked access, bounded worker continuation, disconnect and remote-delete failure recovery. These are mocked HTTP/Redis/Frappe boundary checks. Three additional disposable-bench tests cover real Password storage, generic access, task-link scoping/deduplication and disconnect; they remain unexecuted. Database locking, actual Google token exchange, background workers and target-site role behavior require the staging checklist in [Google Calendar setup](GOOGLE_CALENDAR.md).
+
+## Task visibility and board follow-up — 14 December
+
+The live board still showed `Project undefined not found`; My Tasks showed no matches and identified its old ESAFE-owner-only scope. The local update adds native ToDo assignments to My Tasks, plus a paginated All accessible tasks view using permission-filtered Task reads. Tests cover assignment/owner deduplication, restricted tasks and ToDos, closed/unassigned work, historical completed assignments, standalone tasks, project/search/page filters, and permission-denied assignment fallbacks. One additional real-bench assignment regression test is included but unexecuted.
+
+In local browser preview, switched from My Tasks to All accessible tasks, found work owned by another user, filtered by project, included completed tasks, searched, and opened task details. Created a fictional task-linked board, added a note and task tag, saved, reloaded and verified persistence. Mobile task filters at 390 × 844 did not cause document-wide horizontal overflow. These browser actions used preview data, not live ERP mutations. [Task-list screenshot](design/task-visibility-fix-desktop.jpg).
 
 ## Scheduling, board and folder checks
 

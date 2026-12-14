@@ -17,6 +17,41 @@ beforeAll(async () => {
 })
 beforeEach(() => storage.clear())
 describe('operations workflows', () => {
+  it('lists existing tasks beyond my ownership with filters and pagination', async () => {
+    const mine = await core.api.listTasks({ scope: 'mine', include_completed: 1 })
+    const all = await core.api.listTasks({ scope: 'all', include_completed: 1 })
+    expect(all.tasks.length).toBeGreaterThan(mine.tasks.length)
+    const first = await core.api.listTasks({ scope: 'all', include_completed: 1, page_length: 2 })
+    const next = await core.api.listTasks({
+      scope: 'all',
+      include_completed: 1,
+      page_length: 2,
+      start: 2,
+    })
+    expect(first.has_more).toBe(true)
+    expect(next.tasks.some((t) => first.tasks.some((a) => a.name === t.name))).toBe(false)
+    const project = core.readDB().projects[0]!.name
+    expect(
+      (await core.api.listTasks({ scope: 'all', project, include_completed: 1 })).tasks.every(
+        (t) => t.project === project,
+      ),
+    ).toBe(true)
+  })
+  it('finds legacy standalone tasks without requiring a project link', async () => {
+    const db = core.readDB()
+    db.tasks.push({
+      ...db.tasks[0]!,
+      name: 'STANDALONE-TEST',
+      subject: 'Standalone review',
+      project: '',
+      esafe_owner: null,
+      status: 'Open',
+    })
+    core.saveDB(db)
+    const found = await core.api.listTasks({ scope: 'all', search: 'Standalone review' })
+    expect(found.tasks).toHaveLength(1)
+    expect(found.tasks[0]!.project).toBe('')
+  })
   it('seeds valid task parents after a new CRM project was added first', async () => {
     await core.api.createProject({
       project_name: 'New handover without tasks',
