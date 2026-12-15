@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { blankRecord, newItem } from './operationsTypes'
+import { blankRecord, newItem, newCard } from './operationsTypes'
 import { capacity, localUTC, workload, httpsURL, videoEmbed } from './operationsDomain'
 import { cellValue } from './sheet'
 const storage = new Map<string, string>()
@@ -238,5 +238,37 @@ describe('planning sheet formulas', () => {
     for (const formula of ['=fetch(1)', '=Z99', '=1/0', '=A1', '=SUM(B1:A1)'])
       expect(cellValue([[formula]], 0, 0)).toMatch(/^#/)
     expect(cellValue([['=B1', '=A1']], 0, 0)).toBe('#ERROR!')
+  })
+})
+
+ describe('board diagram persistence', () => {
+  it('keeps BPMN geometry, comments and attached connectors after saving', async () => {
+    const project = core.readDB().projects[0]!.name
+    const r = blankRecord(); r.project = project; r.title = 'Process map'
+    const activity = newCard('activity'), event = newCard('event'), comment = newCard('comment')
+    activity.x = 625; activity.width = 480; activity.color = '#aabbcc'; activity.text = 'Review request'
+    comment.text = 'Confirm the approval owner'
+    const arrow = newCard('arrow'); arrow.from = event.id; arrow.to = activity.id
+    r.canvas.cards = [activity, event, comment, arrow]
+    const saved = await operations.save('board', r)
+    const loaded = await operations.get('board', saved.name)
+    expect(loaded.canvas.cards).toEqual(r.canvas.cards)
+  })
+ })
+
+describe('live project tasks on canvas', () => {
+  it('links real tasks and reads task changes without changing canvas layout', async () => {
+    const db = core.readDB(); core.saveDB(db)
+    const task = db.tasks.find(t => t.project)!
+    const r = blankRecord(); r.project = task.project; r.title = 'Live tasks'
+    const c = newCard('task'); c.task = task.name; c.x = 712; r.canvas.cards = [c]
+    const saved = await operations.save('board', r)
+    const updated = await core.api.saveTask(task.project, { ...task, subject: 'Canvas task edit', status: 'Working' }, task)
+    expect((await core.api.detail(task.project)).tasks.find(t => t.name === task.name)).toEqual(updated)
+    const external = core.readDB(); const changed = external.tasks.find(t => t.name === task.name)!
+    changed.status = 'Completed'; changed.modified = 'external-version'; core.saveDB(external)
+    expect((await core.api.detail(task.project)).tasks.find(t => t.name === task.name)?.status).toBe('Completed')
+    await expect(core.api.saveTask(task.project, { ...updated, status: 'Open' }, updated)).rejects.toThrow('changed')
+    expect((await operations.get('board', saved.name)).canvas.cards[0]).toEqual(c)
   })
 })

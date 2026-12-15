@@ -11,7 +11,7 @@ export interface Item {
 }
 export interface Card {
   id: string
-  type: 'note' | 'document' | 'table' | 'media' | 'image'
+  type: 'note' | 'document' | 'table' | 'media' | 'image' | 'activity' | 'event' | 'gateway' | 'annotation' | 'comment' | 'point' | 'line' | 'arrow' | 'task'
   title: string
   text: string
   x: number
@@ -19,6 +19,11 @@ export interface Card {
   task: string
   url: string
   file: string
+  width?: number
+  height?: number
+  color?: string
+  from?: string
+  to?: string
   rows: string[][]
 }
 export interface OpRecord {

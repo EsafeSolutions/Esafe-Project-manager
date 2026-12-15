@@ -5,6 +5,7 @@ Resource row locks serialize booking checks; normal project/task permissions app
 """
 from datetime import date, datetime, timedelta
 import json
+import re
 import uuid
 from urllib.parse import urlparse
 
@@ -205,7 +206,7 @@ def validate_canvas(canvas, board=None):
         raise ValueError("A board supports up to 100 cards.")
     ids = set()
     for card in data["cards"]:
-        if not isinstance(card, dict) or card.get("type") not in {"note", "document", "table", "media", "image"}:
+        if not isinstance(card, dict) or card.get("type") not in {"note", "document", "table", "media", "image", "activity", "event", "gateway", "annotation", "comment", "point", "line", "arrow", "task"}:
             raise ValueError("Unsupported board card.")
         ident = _text(card.get("id"), 80, True)
         if ident in ids:
@@ -215,6 +216,16 @@ def validate_canvas(canvas, board=None):
         card["text"] = _text(card.get("text"), 30000)
         for coordinate in ("x", "y"):
             card[coordinate] = rules.hours(card.get(coordinate, 0), 10000)
+        for dimension in ("width", "height"):
+            if dimension in card:
+                card[dimension] = max(40, rules.hours(card[dimension], 2000))
+        if card.get("color") and (not isinstance(card["color"], str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", card["color"])):
+            raise ValueError("Invalid object color.")
+        for endpoint in ("from", "to"):
+            if endpoint in card:
+                card[endpoint] = _text(card[endpoint], 80)
+        if card["type"] == "task" and not card.get("task"):
+            raise ValueError("Task cards must link to a project task.")
         if card.get("task"):
             task = _read("Task", card["task"])
             if not board or task.project != board.project:
@@ -233,6 +244,10 @@ def validate_canvas(canvas, board=None):
             if len({len(r) for r in rows}) != 1:
                 raise ValueError("Table rows must have the same number of columns.")
             card["rows"] = [[_text(cell, 1000) for cell in row] for row in rows]
+    for card in data["cards"]:
+        for endpoint in ("from", "to"):
+            if card.get(endpoint) and not any(c["id"] == card[endpoint] and c["type"] not in {"line", "arrow"} for c in data["cards"]):
+                raise ValueError("Connector endpoints must reference board objects.")
     if len(json.dumps(data)) > 300000:
         raise ValueError("Board content is too large.")
     return data
