@@ -353,7 +353,7 @@ def validate_record(doc):
             doc.canvas = json.dumps(validate_canvas(doc.canvas, doc))
         elif doc.doctype == "ESAFE Social Post":
             doc.title = _text(doc.title, 200, True)
-            if doc.platform not in {"Instagram", "Facebook", "LinkedIn", "TikTok", "YouTube", "X"} or doc.status not in {"Draft", "Ready", "Scheduled", "Published"}:
+            if doc.platform not in {"Instagram", "Facebook", "LinkedIn", "TikTok", "YouTube", "X", "Google Business"} or doc.status not in {"Draft", "Ready", "Scheduled", "Published"}:
                 raise ValueError("Invalid channel or publishing status.")
             doc.caption, doc.script = _text(doc.caption, 10000), _text(doc.script, 30000)
             doc.asset_url, doc.published_url = safe_url(doc.asset_url), safe_url(doc.published_url)
@@ -384,7 +384,7 @@ def _serialize(doc):
 
 
 @frappe.whitelist()
-def list_records(kind, project=None, task=None, start=None, end=None):
+def list_records(kind, project=None, task=None, start=None, end=None, company=None):
     require_access()
     if kind not in KINDS:
         frappe.throw("Unknown record type.")
@@ -535,13 +535,14 @@ def set_drive_link(doctype, name, url, modified):
 
 
 @frappe.whitelist()
-def resource_load(start, end):
+def resource_load(start, end, company=None):
     """Company-scoped busy totals include restricted projects without revealing their details."""
     require_access()
     a, b = date.fromisoformat(start), date.fromisoformat(end)
     if not 0 <= (b - a).days <= 92:
         frappe.throw("Choose a date range of up to 93 days.")
-    resources = [_read("ESAFE Resource", n) for n in frappe.get_list("ESAFE Resource", pluck="name", limit_page_length=501)]
+    resource_filters = {"company": _company(company)} if company else {}
+    resources = [_read("ESAFE Resource", n) for n in frappe.get_list("ESAFE Resource", filters=resource_filters, pluck="name", limit_page_length=501)]
     if len(resources) > 500:
         frappe.throw("Too many employee calendars. Narrow your company permissions.")
     result = []

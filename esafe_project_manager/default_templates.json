@@ -1,0 +1,284 @@
+[
+  {
+    "id": "app-building",
+    "title": "App Building",
+    "summary": "Plan and deliver app building with clear milestones, owners and acceptance criteria.",
+    "tasks": [
+      {
+        "section": "Discovery",
+        "title": "Define requirements and acceptance criteria",
+        "hours": 6
+      },
+      {
+        "section": "Planning",
+        "title": "Approve user journeys and interface designs",
+        "hours": 8
+      },
+      {
+        "section": "Setup",
+        "title": "Set up environments and deployment pipeline",
+        "hours": 8
+      },
+      {
+        "section": "Delivery",
+        "title": "Build data models and access permissions",
+        "hours": 16
+      },
+      {
+        "section": "Delivery",
+        "title": "Implement core features and integrations",
+        "hours": 16
+      },
+      {
+        "section": "Review",
+        "title": "Run functional and user acceptance testing",
+        "hours": 8
+      },
+      {
+        "section": "Launch",
+        "title": "Deploy and verify production workflows",
+        "hours": 8
+      },
+      {
+        "section": "Handover",
+        "title": "Document operations and train users",
+        "hours": 4
+      }
+    ]
+  },
+  {
+    "id": "pos-erp",
+    "title": "POS / ERP Setup",
+    "summary": "Plan and deliver pos / erp setup with clear milestones, owners and acceptance criteria.",
+    "tasks": [
+      {
+        "section": "Discovery",
+        "title": "Map sales, inventory and accounting workflows",
+        "hours": 6
+      },
+      {
+        "section": "Planning",
+        "title": "Confirm modules, taxes and access roles",
+        "hours": 8
+      },
+      {
+        "section": "Setup",
+        "title": "Configure company, warehouses and POS profiles",
+        "hours": 8
+      },
+      {
+        "section": "Delivery",
+        "title": "Clean and import master data and opening balances",
+        "hours": 16
+      },
+      {
+        "section": "Delivery",
+        "title": "Connect payment devices and printers",
+        "hours": 16
+      },
+      {
+        "section": "Review",
+        "title": "Reconcile data and test end-to-end transactions",
+        "hours": 8
+      },
+      {
+        "section": "Launch",
+        "title": "Train users and approve go-live readiness",
+        "hours": 8
+      },
+      {
+        "section": "Handover",
+        "title": "Go live and reconcile first-day transactions",
+        "hours": 4
+      }
+    ]
+  },
+  {
+    "id": "social-marketing",
+    "title": "Social Marketing Package",
+    "summary": "Plan and deliver social marketing package with clear milestones, owners and acceptance criteria.",
+    "tasks": [
+      {
+        "section": "Discovery",
+        "title": "Audit channels and define audience and campaign goals",
+        "hours": 6
+      },
+      {
+        "section": "Planning",
+        "title": "Agree content pillars, KPIs and campaign budget",
+        "hours": 8
+      },
+      {
+        "section": "Setup",
+        "title": "Prepare content calendar and publishing schedule",
+        "hours": 8
+      },
+      {
+        "section": "Delivery",
+        "title": "Create campaign copy, graphics and videos",
+        "hours": 16
+      },
+      {
+        "section": "Delivery",
+        "title": "Obtain content approval and verify tracking links",
+        "hours": 16
+      },
+      {
+        "section": "Review",
+        "title": "Schedule posts and launch approved advertising",
+        "hours": 8
+      },
+      {
+        "section": "Launch",
+        "title": "Monitor engagement and handle enquiries",
+        "hours": 8
+      },
+      {
+        "section": "Handover",
+        "title": "Report performance and recommend improvements",
+        "hours": 4
+      }
+    ]
+  },
+  {
+    "id": "business-planning",
+    "title": "Business Planning",
+    "summary": "Plan and deliver business planning with clear milestones, owners and acceptance criteria.",
+    "tasks": [
+      {
+        "section": "Discovery",
+        "title": "Define business objectives and target customers",
+        "hours": 6
+      },
+      {
+        "section": "Planning",
+        "title": "Research market demand and competitors",
+        "hours": 8
+      },
+      {
+        "section": "Setup",
+        "title": "Define value proposition, pricing and revenue model",
+        "hours": 8
+      },
+      {
+        "section": "Delivery",
+        "title": "Plan staffing, suppliers and delivery processes",
+        "hours": 16
+      },
+      {
+        "section": "Delivery",
+        "title": "Prepare costs, sales forecasts and cashflow scenarios",
+        "hours": 16
+      },
+      {
+        "section": "Review",
+        "title": "Assess risks and mitigation actions",
+        "hours": 8
+      },
+      {
+        "section": "Launch",
+        "title": "Set milestones, owners and performance indicators",
+        "hours": 8
+      },
+      {
+        "section": "Handover",
+        "title": "Review and approve business plan",
+        "hours": 4
+      }
+    ]
+  },
+  {
+    "id": "internal-cashflow",
+    "title": "Internal Cashflow Management",
+    "summary": "Plan and deliver internal cashflow management with clear milestones, owners and acceptance criteria.",
+    "tasks": [
+      {
+        "section": "Discovery",
+        "title": "Confirm accounts, reporting period and cash owners",
+        "hours": 6
+      },
+      {
+        "section": "Planning",
+        "title": "Reconcile opening cash, receivables and payables",
+        "hours": 8
+      },
+      {
+        "section": "Setup",
+        "title": "Build rolling receipts and payments forecast",
+        "hours": 8
+      },
+      {
+        "section": "Delivery",
+        "title": "Review overdue receivables and collection actions",
+        "hours": 16
+      },
+      {
+        "section": "Delivery",
+        "title": "Prioritize payroll, suppliers and recurring expenses",
+        "hours": 16
+      },
+      {
+        "section": "Review",
+        "title": "Agree cash reserves and payment approval controls",
+        "hours": 8
+      },
+      {
+        "section": "Launch",
+        "title": "Review scenarios and resolve projected cash gaps",
+        "hours": 8
+      },
+      {
+        "section": "Handover",
+        "title": "Publish cashflow report and schedule weekly updates",
+        "hours": 4
+      }
+    ]
+  },
+  {
+    "id": "hr-projects",
+    "title": "HR Projects",
+    "summary": "Plan and deliver hr projects with clear milestones, owners and acceptance criteria.",
+    "tasks": [
+      {
+        "section": "Discovery",
+        "title": "Assess workforce needs and HR objectives",
+        "hours": 6
+      },
+      {
+        "section": "Planning",
+        "title": "Approve headcount, role descriptions and hiring budget",
+        "hours": 8
+      },
+      {
+        "section": "Setup",
+        "title": "Review HR policies, records and access controls",
+        "hours": 8
+      },
+      {
+        "section": "Delivery",
+        "title": "Publish vacancies and shortlist candidates",
+        "hours": 16
+      },
+      {
+        "section": "Delivery",
+        "title": "Conduct interviews and confirm hiring decisions",
+        "hours": 16
+      },
+      {
+        "section": "Review",
+        "title": "Prepare offers, onboarding checklists and access",
+        "hours": 8
+      },
+      {
+        "section": "Launch",
+        "title": "Deliver induction and role-specific training",
+        "hours": 8
+      },
+      {
+        "section": "Handover",
+        "title": "Review feedback and schedule performance check-ins",
+        "hours": 4
+      }
+    ]
+  }
+]

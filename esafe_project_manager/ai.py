@@ -7,10 +7,10 @@ import frappe
 from esafe_project_manager.planning import PLAN_SCHEMA, template_plan, text, validate_plan
 
 
-def generate_plan(brief, start_date, engine):
+def generate_plan(brief, start_date, engine, template_id=""):
     brief = text(brief, "Brief", 12000, True)
     if engine == "Template":
-        return template_plan(brief, start_date)
+        return template_plan(brief, start_date, template_id)
     if engine != "OpenAI":
         raise ValueError("Choose Template or OpenAI.")
     settings = frappe.get_single("ESAFE Settings")

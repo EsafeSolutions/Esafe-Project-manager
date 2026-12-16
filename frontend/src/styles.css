@@ -1799,3 +1799,25 @@ select[multiple] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.company-switch {
+  display: grid;
+  gap: 7px;
+  margin: 24px 6px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.company-switch select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: #151720;
+  cursor: pointer;
+}
+.company-switch + .nav-label {
+  margin-top: 22px;
+}

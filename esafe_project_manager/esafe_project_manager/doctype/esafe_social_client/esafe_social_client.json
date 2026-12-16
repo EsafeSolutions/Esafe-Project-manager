@@ -1,0 +1,61 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Social Client",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1
+    },
+    {
+      "fieldname": "members",
+      "label": "Members",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "projects",
+      "label": "Projects",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "website",
+      "label": "Website",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1"
+    }
+  ],
+  "field_order": [
+    "title",
+    "company",
+    "customer",
+    "members",
+    "projects",
+    "website",
+    "enabled"
+  ],
+  "permissions": []
+}

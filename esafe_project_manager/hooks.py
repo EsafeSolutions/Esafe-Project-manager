@@ -15,7 +15,10 @@ add_to_apps_screen = [{
     "has_permission": "esafe_project_manager.api.can_access",
 }]
 website_route_rules = [{"from_route": "/esafe/<path:app_path>", "to_route": "esafe"}]
-scheduler_events = {"cron": {"*/15 * * * *": ["esafe_project_manager.calendar.schedule_sync"]}}
+scheduler_events = {"cron": {
+    "*/15 * * * *": ["esafe_project_manager.calendar.schedule_sync"],
+    "* * * * *": ["esafe_project_manager.social.schedule_due"],
+}}
 ignore_links_on_delete = ["ESAFE Calendar Task"]
 permission_query_conditions = {
     "ESAFE AI Plan": "esafe_project_manager.permissions.plan_query",

@@ -10,6 +10,7 @@ import Schedule from './pages/Schedule.vue'
 import Checklists from './pages/Checklists.vue'
 import Boards from './pages/Boards.vue'
 import Marketing from './pages/Marketing.vue'
+import SocialClients from './pages/SocialClients.vue'
 import './styles.css'
 import './operations.css'
 const router = createRouter({
@@ -26,6 +27,7 @@ const router = createRouter({
     { path: '/checklists', component: Checklists },
     { path: '/boards', component: Boards },
     { path: '/marketing', component: Marketing },
+    { path: '/social-clients', component: SocialClients },
     { path: '/:pathMatch(.*)*', redirect: '/projects' },
   ],
 })

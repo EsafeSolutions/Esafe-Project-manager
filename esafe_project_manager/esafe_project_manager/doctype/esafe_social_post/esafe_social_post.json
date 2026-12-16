@@ -35,7 +35,7 @@
     {
       "fieldname": "platform",
       "fieldtype": "Select",
-      "options": "Instagram\nFacebook\nLinkedIn\nTikTok\nYouTube\nX",
+      "options": "Instagram\nFacebook\nLinkedIn\nTikTok\nYouTube\nX\nGoogle Business",
       "reqd": 1,
       "label": "platform"
     },

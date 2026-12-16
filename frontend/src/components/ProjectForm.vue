@@ -9,7 +9,7 @@ const dialog = ref<HTMLDialogElement>(),
   error = ref('')
 const data = ref({
   project_name: '',
-  company: session.boot?.companies[0]?.name ?? '',
+  company: session.company || session.boot?.companies[0]?.name || '',
   customer: null as string | null,
   notes: '',
   expected_start_date: today(),
@@ -45,6 +45,7 @@ async function submit() {
         </button>
       </header>
       <p class="muted">Give your team a clear place to start.</p>
+      <p><RouterLink to="/planner" @click="emit('close')">Start from a default project and task template</RouterLink></p>
       <label
         >Project name<input
           v-model="data.project_name"

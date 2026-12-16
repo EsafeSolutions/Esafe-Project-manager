@@ -1,3 +1,4 @@
+import { projectTemplates } from './projectTemplates'
 import type { Plan, TaskStatus } from './types'
 export const statuses: TaskStatus[] = ['Open', 'Working', 'Pending Review', 'Completed']
 export const statusLabel: Record<TaskStatus, string> = {
@@ -77,7 +78,7 @@ export function validatePlan(plan: Plan): string | null {
       return 'A dependent task starts before its prerequisite finishes.'
   return null
 }
-export function templatePlan(brief: string, start: string): Plan {
+export function templatePlan(brief: string, start: string, templateId = ''): Plan {
   const items: [string, string, number][] = [
     ['Discovery', 'Confirm scope and acceptance criteria', 4],
     ['Discovery', 'Survey requirements and dependencies', 8],
@@ -86,6 +87,9 @@ export function templatePlan(brief: string, start: string): Plan {
     ['Review', 'Test deliverables and record evidence', 8],
     ['Handover', 'Obtain acceptance and hand over', 4],
   ]
+  const selected = templateId ? projectTemplates.find((t) => t.id === templateId) : undefined
+  if (templateId && !selected) throw new Error('Unknown project template.')
+  const rows: [string, string, number][] = selected ? selected.tasks.map((t) => [t.section, t.title, t.hours]) : items
   return {
     title: brief.split('\n')[0]!.slice(0, 140),
     summary: brief.slice(0, 5000),
@@ -94,7 +98,7 @@ export function templatePlan(brief: string, start: string): Plan {
       'Template draft, not AI generated. Replace generic deliverables with your actual scope.',
       'Effort and dates are placeholders for review; holidays and capacity are not calculated.',
     ],
-    tasks: items.map(([section, title, hours], i) => ({
+    tasks: rows.map(([section, title, hours], i) => ({
       id: `t${i + 1}`,
       title,
       section,

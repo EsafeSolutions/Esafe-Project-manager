@@ -97,3 +97,23 @@ describe('installed Frappe request transport', () => {
     expect(options.headers['X-Frappe-CSRF-Token']).toBe('test-csrf-token')
   })
 })
+
+
+describe('company selection', () => {
+  it('sends the active company to project, task, and operations lists', async () => {
+    const { session } = await import('./api')
+    session.company = 'Second Company'
+    try {
+      await taskAPI.projects()
+      await taskAPI.myTasks()
+      await taskAPI.listTasks({ scope: 'all', start: 100 })
+      await operations.list('board')
+      for (const [path] of fetchMock.mock.calls) {
+        expect(new URL(path, 'https://test.invalid').searchParams.get('company')).toBe('Second Company')
+      }
+      expect(fetchMock).toHaveBeenCalledTimes(4)
+    } finally {
+      session.company = ''
+    }
+  })
+})

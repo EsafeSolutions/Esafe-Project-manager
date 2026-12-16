@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { X, Save, CircleCheck } from '@lucide/vue'
+import { projectTemplates } from '../projectTemplates'
 import type { Task, TaskInput } from '../types'
 import { api, session } from '../api'
 import { statuses, statusLabel } from '../domain'
@@ -25,6 +26,17 @@ const form = ref<TaskInput>({
   esafe_section: props.task?.esafe_section ?? 'Delivery',
   esafe_owner: props.task?.esafe_owner ?? null,
 })
+const starter = ref('')
+function applyStarter() {
+  const [templateId, index] = starter.value.split(':')
+  const group = projectTemplates.find((t) => t.id === templateId)
+  const task = group?.tasks[Number(index)]
+  if (!task) return
+  form.value.subject = task.title
+  form.value.esafe_section = task.section
+  form.value.expected_time = task.hours
+  form.value.description = `${group!.title}: ${task.title}. Record the outcome and acceptance evidence.`
+}
 onMounted(() => dialog.value?.showModal())
 async function submit() {
   busy.value = true
@@ -67,6 +79,12 @@ async function submit() {
         :task="task.name"
         @updated="revision = $event"
       />
+      <label v-if="!task">Default task template<select v-model="starter" @change="applyStarter">
+        <option value="">Custom task</option>
+        <optgroup v-for="group in projectTemplates" :key="group.id" :label="group.title">
+          <option v-for="(item, index) in group.tasks" :key="index" :value="`${group.id}:${index}`">{{ item.title }}</option>
+        </optgroup>
+      </select></label>
       <label
         >Task name<input
           class="task-title-input"

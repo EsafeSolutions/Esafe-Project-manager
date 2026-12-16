@@ -1,0 +1,77 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Social Message",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "fields": [
+    {
+      "fieldname": "client",
+      "label": "Client",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Client",
+      "reqd": 1
+    },
+    {
+      "fieldname": "thread",
+      "label": "Thread",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Thread",
+      "reqd": 1
+    },
+    {
+      "fieldname": "remote_id",
+      "label": "Remote Id",
+      "fieldtype": "Data",
+      "unique": 1,
+      "length": 255
+    },
+    {
+      "fieldname": "direction",
+      "label": "Direction",
+      "fieldtype": "Select",
+      "options": "Inbound\nOutbound",
+      "reqd": 1
+    },
+    {
+      "fieldname": "body",
+      "label": "Body",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "sent_at",
+      "label": "Sent At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "delivery_status",
+      "label": "Delivery Status",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "request_key",
+      "label": "Request Key",
+      "fieldtype": "Data",
+      "unique": 1
+    },
+    {
+      "fieldname": "requested_by",
+      "label": "Requested By",
+      "fieldtype": "Link",
+      "options": "User"
+    }
+  ],
+  "field_order": [
+    "client",
+    "thread",
+    "remote_id",
+    "direction",
+    "body",
+    "sent_at",
+    "delivery_status",
+    "request_key",
+    "requested_by"
+  ],
+  "permissions": []
+}

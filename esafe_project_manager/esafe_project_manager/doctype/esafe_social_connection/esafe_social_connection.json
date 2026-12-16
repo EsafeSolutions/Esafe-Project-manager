@@ -1,0 +1,127 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Social Connection",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "fields": [
+    {
+      "fieldname": "client",
+      "label": "Client",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Client",
+      "reqd": 1
+    },
+    {
+      "fieldname": "provider",
+      "label": "Provider",
+      "fieldtype": "Select",
+      "options": "Meta\nTikTok\nGoogle",
+      "reqd": 1
+    },
+    {
+      "fieldname": "platform",
+      "label": "Platform",
+      "fieldtype": "Select",
+      "options": "Facebook\nInstagram\nWhatsApp\nTikTok\nGoogle Business\nWebsite",
+      "reqd": 1
+    },
+    {
+      "fieldname": "label",
+      "label": "Label",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "resource_id",
+      "label": "Resource Id",
+      "fieldtype": "Data",
+      "length": 500
+    },
+    {
+      "fieldname": "parent_id",
+      "label": "Parent Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "remote_subject",
+      "label": "Remote Subject",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Select resource\nConnected\nError\nDisconnected",
+      "default": "Select resource"
+    },
+    {
+      "fieldname": "access_token",
+      "label": "Access Token",
+      "fieldtype": "Password",
+      "hidden": 1
+    },
+    {
+      "fieldname": "refresh_token",
+      "label": "Refresh Token",
+      "fieldtype": "Password",
+      "hidden": 1
+    },
+    {
+      "fieldname": "expires_at",
+      "label": "Expires At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "scopes",
+      "label": "Scopes",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "last_checked",
+      "label": "Last Checked",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "last_error",
+      "label": "Last Error",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "metrics",
+      "label": "Metrics",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "resources",
+      "label": "Resources",
+      "fieldtype": "Long Text"
+    }
+  ],
+  "field_order": [
+    "client",
+    "provider",
+    "platform",
+    "label",
+    "resource_id",
+    "parent_id",
+    "remote_subject",
+    "enabled",
+    "status",
+    "access_token",
+    "refresh_token",
+    "expires_at",
+    "scopes",
+    "last_checked",
+    "last_error",
+    "metrics",
+    "resources"
+  ],
+  "permissions": []
+}

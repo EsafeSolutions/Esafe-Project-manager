@@ -14,7 +14,7 @@ const busy = ref(false),
   result = ref<HandoverTarget & { already_linked: boolean }>()
 const projectData = ref<ProjectInput>({
   project_name: (props.source.title + ' delivery').slice(0, 140),
-  company: session.boot?.companies[0]?.name ?? '',
+  company: session.company || session.boot?.companies[0]?.name || '',
   customer: props.source.suggested_customer ?? null,
   notes: props.source.description ?? '',
   expected_start_date: today(),

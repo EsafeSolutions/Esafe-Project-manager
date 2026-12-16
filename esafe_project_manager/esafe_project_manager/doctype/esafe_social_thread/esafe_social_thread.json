@@ -1,0 +1,71 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Social Thread",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "fields": [
+    {
+      "fieldname": "client",
+      "label": "Client",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Client",
+      "reqd": 1
+    },
+    {
+      "fieldname": "connection",
+      "label": "Connection",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Connection",
+      "reqd": 1
+    },
+    {
+      "fieldname": "identity",
+      "label": "Identity",
+      "fieldtype": "Data",
+      "unique": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "contact",
+      "label": "Contact",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "label",
+      "label": "Label",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "last_inbound",
+      "label": "Last Inbound",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "assigned_to",
+      "label": "Assigned To",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "state",
+      "label": "State",
+      "fieldtype": "Select",
+      "options": "Open\nResolved",
+      "default": "Open"
+    }
+  ],
+  "field_order": [
+    "client",
+    "connection",
+    "identity",
+    "contact",
+    "label",
+    "last_inbound",
+    "assigned_to",
+    "state"
+  ],
+  "permissions": []
+}

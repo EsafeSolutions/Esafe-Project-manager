@@ -1,5 +1,7 @@
 # ESAFE Project Manager
 
+**Returning to this project? Start with the [build and plan logbook](LOGBOOK.md)** for the current handoff, completed work, open plans, verification history, and next steps.
+
 The Git repository root is the installable Frappe app root: `pyproject.toml`, `frontend/`, and the `esafe_project_manager/` Python package are siblings. Open `C:\Files\Esafe-Project-manager` in GitHub Desktop. Local `research/` clones and `.codex-backups/` are excluded from commits. Do not initialize a separate Git repository inside the Python package.
 
 Development foundation for the [full development plan](docs/DEVELOPMENT_PLAN.md): an ERPNext project workspace with project/task management, reviewed AI planning, CRM/Helpdesk handovers, employee scheduling, inspection checklists and creative planning. Version 0.4.0 is not the full replacement release.
@@ -27,10 +29,11 @@ Version 0.4.0 opens Tasks on **All accessible tasks**, including completed work,
 - Project/task checklists, reusable templates, pass/fail results and private photo evidence.
 - Project/task planning boards with movable notes, images, video/reference links, task tags, scripts and basic spreadsheet formulas.
 - Social content workflow and publishing agenda, with manual publishing and permalink tracking.
+- Multi-client social workspaces with provider connection flows, API delivery queue, shared messaging inbox, Google reviews, and GA4/Search Console reporting adapters. See [social manager setup and current limits](docs/SOCIAL_MANAGER.md); live provider connections require staging deployment, credentials, permissions, and verification.
 - Separate Google Drive folder links for projects and tasks.
 - Per-user Google Calendar authorization, selected task links, background updates, sync status, event removal and disconnect controls.
 
-See [operations setup and behavior](docs/OPERATIONS.md) for permissions, exact feature boundaries, sharing, attachment privacy and staging steps. Boards save revisions rather than merging edits live; documents and tables are intentionally limited. Social publishing, Google Drive API synchronization and HRMS leave synchronization are not implemented.
+See [operations setup and behavior](docs/OPERATIONS.md) for permissions, exact feature boundaries, sharing, attachment privacy and staging steps. Boards save revisions rather than merging edits live; documents and tables are intentionally limited. Social API publishing adapters are available through Clients & channels and have not been certified against live accounts. Google Drive API synchronization and HRMS leave synchronization are not implemented.
 
 ## CRM and Helpdesk handovers
 

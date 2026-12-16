@@ -177,10 +177,13 @@ export const operations = {
     start: string,
     end: string,
   ): Promise<{ resource: string; day: string; available: number; used: number }[]> {
-    if (!isPreview) return remote('resource_load', { start, end })
+    if (!isPreview)
+      return remote('resource_load', { start, end, company: session.company || undefined })
     const db = read(),
       result = []
-    for (const r of db.records.resource)
+    for (const r of db.records.resource.filter(
+      (r) => !session.company || r.company === session.company,
+    ))
       for (let day = start; day <= end; day = addDays(day, 1))
         result.push({
           resource: r.name,
@@ -200,11 +203,18 @@ export const operations = {
     filters: { project?: string; task?: string; start?: string; end?: string } = {},
   ): Promise<OpRecord[]> {
     if (!isPreview)
-      return (await remote<OpRecord[]>('list_records', { kind, ...filters })).map(normalized)
+      return (
+        await remote<OpRecord[]>('list_records', {
+          kind,
+          ...filters,
+          company: session.company || undefined,
+        })
+      ).map(normalized)
     return structuredClone(
       read()
         .records[kind].filter(
           (r) =>
+            (!session.company || r.company === session.company) &&
             (!filters.project || r.project === filters.project) &&
             (!filters.task ||
               r.task === filters.task ||

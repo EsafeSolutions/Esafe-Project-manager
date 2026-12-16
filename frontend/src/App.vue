@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   Layers,
   CircleCheck,
@@ -19,7 +19,17 @@ import { api, isPreview, session } from './api'
 const error = ref(''),
   loading = ref(true),
   mobileOpen = ref(false),
-  route = useRoute()
+  route = useRoute(),
+  router = useRouter()
+function switchCompany() {
+  try {
+    localStorage.setItem('esafe-company:' + session.boot?.user, session.company)
+  } catch {
+    /* Storage may be unavailable. */
+  }
+  mobileOpen.value = false
+  void router.push('/projects')
+}
 const links = [
   { to: '/projects', label: 'Projects', icon: Layers },
   { to: '/tasks', label: 'Tasks', icon: CircleCheck },
@@ -28,6 +38,7 @@ const links = [
   { to: '/checklists', label: 'Checklists', icon: ClipboardCheck },
   { to: '/boards', label: 'Planning boards', icon: StickyNote },
   { to: '/marketing', label: 'Social planner', icon: Send },
+  { to: '/social-clients', label: 'Clients & channels', icon: Link2 },
   { to: '/planner', label: 'AI Planner', icon: Sparkles },
   { to: '/integrations', label: 'Integrations', icon: Link2 },
 ]
@@ -36,6 +47,13 @@ async function load() {
   error.value = ''
   try {
     session.boot = await api.bootstrap()
+    let saved = ''
+    try {
+      saved = localStorage.getItem('esafe-company:' + session.boot.user) || ''
+    } catch {
+      /* Use all companies. */
+    }
+    session.company = session.boot.companies.some((c) => c.name === saved) ? saved : ''
   } catch (e) {
     error.value = (e as Error).message
   } finally {
@@ -51,6 +69,19 @@ onMounted(load)
         ><span class="brand-mark">E</span
         ><span><strong>ESAFE</strong><small>Project Manager</small></span></router-link
       >
+      <label v-if="session.boot" class="company-switch">
+        <span>Company</span>
+        <select v-model="session.company" aria-label="Switch company" @change="switchCompany">
+          <option value="">All companies</option>
+          <option
+            v-for="company in session.boot.companies"
+            :key="company.name"
+            :value="company.name"
+          >
+            {{ company.name }}
+          </option>
+        </select>
+      </label>
       <div class="nav-label">Workspace</div>
       <nav aria-label="Main navigation">
         <router-link
@@ -110,7 +141,7 @@ onMounted(load)
             {{ error }} <button class="button" @click="load">Retry</button>
           </div>
         </div>
-        <router-view v-else />
+        <router-view v-else :key="session.company" />
       </main>
     </div>
   </div>

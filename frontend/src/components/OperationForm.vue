@@ -28,11 +28,12 @@ const form = ref<OpRecord>(
     JSON.stringify(
       props.record || {
         ...blankRecord(),
-        company: session.boot?.companies[0]?.name || '',
+        company: session.company || session.boot?.companies[0]?.name || '',
         project: props.project || '',
         task: props.task || '',
         resource: props.resource || '',
         allocation_date: props.day || today(),
+        publish_at: props.kind === 'post' && props.day ? props.day + 'T09:00' : '',
         start_local: (props.day || today()) + 'T09:00',
         end_local: (props.day || today()) + 'T10:00',
         status:
@@ -338,7 +339,7 @@ onMounted(async () => {
             <label
               >Channel<select v-model="form.platform">
                 <option
-                  v-for="p in ['Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'YouTube', 'X']"
+                  v-for="p in ['Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'YouTube', 'X', 'Google Business']"
                   :key="p"
                 >
                   {{ p }}

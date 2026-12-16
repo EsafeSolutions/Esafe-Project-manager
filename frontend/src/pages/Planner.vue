@@ -3,11 +3,20 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Sparkles, ArrowRight, ClipboardList, Trash2, Plus } from '@lucide/vue'
 import { api, isPreview, session } from '../api'
+import { projectTemplates } from '../projectTemplates'
 import type { Draft } from '../types'
 import { today, validatePlan } from '../domain'
+const templateId = ref('')
+function selectTemplate() {
+  const selected = projectTemplates.find((t) => t.id === templateId.value)
+  if (selected) {
+    brief.value = `${selected.title}\n${selected.summary}`
+    engine.value = 'Template'
+  }
+}
 const brief = ref(''),
   start = ref(today()),
-  company = ref(session.boot?.companies[0]?.name ?? ''),
+  company = ref(session.company || session.boot?.companies[0]?.name || ''),
   engine = ref<'Template' | 'OpenAI'>(session.boot?.ai_enabled ? 'OpenAI' : 'Template'),
   draft = ref<Draft>(),
   busy = ref(false),
@@ -22,7 +31,7 @@ async function generate() {
   busy.value = true
   error.value = ''
   try {
-    draft.value = await api.preview(brief.value, start.value, company.value, engine.value)
+    draft.value = await api.preview(brief.value, start.value, company.value, engine.value, templateId.value)
   } catch (e) {
     error.value = (e as Error).message
   } finally {
@@ -79,6 +88,10 @@ function addTask() {
           Describe the outcome, scope, constraints and anything your team needs to know.
         </p>
         <form @submit.prevent="generate">
+          <label>Default project template<select v-model="templateId" :disabled="busy || applying" @change="selectTemplate">
+            <option value="">Custom / generic plan</option>
+            <option v-for="item in projectTemplates" :key="item.id" :value="item.id">{{ item.title }}</option>
+          </select></label>
           <label
             >Project brief<textarea
               v-model="brief"
@@ -106,7 +119,7 @@ function addTask() {
             </select></label
           >
           <p class="helper-text" v-if="engine === 'Template'">
-            This creates a generic starter plan, not AI output. Review the scope, effort and dates
+            This creates a starter plan from your selected template. Review the scope, effort and dates
             before creating your project.
           </p>
           <p class="helper-text" v-else>

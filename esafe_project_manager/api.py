@@ -92,9 +92,10 @@ def bootstrap():
 
 
 @frappe.whitelist()
-def list_projects():
+def list_projects(company=None):
     require_access()
-    rows = frappe.get_list("Project", fields=PROJECT_FIELDS, order_by="modified desc", limit_page_length=100)
+    filters = {"company": _company(company)} if company else {}
+    rows = frappe.get_list("Project", filters=filters, fields=PROJECT_FIELDS, order_by="modified desc", limit_page_length=100)
     # Intentionally no global task counts: project and task permissions can differ.
     return [_project(row) for row in rows]
 
@@ -131,7 +132,7 @@ def _assigned_task_names(include_completed=False):
 
 
 @frappe.whitelist()
-def list_tasks(scope="mine", project=None, search=None, include_completed=0, start=0, page_length=100):
+def list_tasks(scope="mine", project=None, search=None, include_completed=0, start=0, page_length=100, company=None):
     require_access()
     if scope not in {"mine", "all"}:
         frappe.throw(_("Choose My Tasks or All accessible tasks."))
@@ -142,6 +143,8 @@ def list_tasks(scope="mine", project=None, search=None, include_completed=0, sta
     except (ValueError, TypeError):
         frappe.throw(_("Choose a valid task page and page size (1–500)."))
     filters, or_filters = {}, []
+    if company:
+        filters["company"] = _company(company)
     if project:
         _read("Project", project)
         filters["project"] = project
@@ -168,9 +171,9 @@ def list_tasks(scope="mine", project=None, search=None, include_completed=0, sta
 
 
 @frappe.whitelist()
-def my_tasks():
+def my_tasks(company=None):
     # Keep the dashboard's array contract while including existing native assignments.
-    return list_tasks(include_completed=1, page_length=500)["tasks"]
+    return list_tasks(include_completed=1, page_length=500, company=company)["tasks"]
 
 
 @frappe.whitelist(methods=["POST"])
@@ -283,14 +286,14 @@ def update_task(name, data, modified):
 
 
 @frappe.whitelist(methods=["POST"])
-def preview_plan(brief, start_date, company, engine="Template"):
+def preview_plan(brief, start_date, company, engine="Template", template_id=""):
     require_access()
     _create_permission("Project")
     _create_permission("ESAFE AI Plan")
     _company(company)
     from esafe_project_manager.ai import generate_plan
     try:
-        plan = generate_plan(brief, start_date, engine)
+        plan = generate_plan(brief, start_date, engine, template_id)
     except ValueError as error:
         frappe.throw(str(error))
     doc = frappe.get_doc({"doctype": "ESAFE AI Plan", "title": plan["title"], "company": company,

@@ -10,7 +10,7 @@ for path in (root / "esafe_project_manager").rglob("*.py"):
     count += 1
 for path in (root / "esafe_project_manager").rglob("*.json"):
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("doctype") == "DocType":
+    if isinstance(data, dict) and data.get("doctype") == "DocType":
         fields = {row["fieldname"] for row in data["fields"]}
         assert set(data["field_order"]) == fields, path
         assert data["module"] == "ESAFE Project Manager", path

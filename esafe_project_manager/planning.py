@@ -1,5 +1,7 @@
 """Pure planning rules, reusable without a Frappe installation."""
 from datetime import date, timedelta
+import json
+from pathlib import Path
 import math
 import re
 
@@ -77,7 +79,7 @@ def validate_plan(plan):
             "assumptions": assumptions, "tasks": tasks}
 
 
-def template_plan(brief, start_date):
+def template_plan(brief, start_date, template_id=""):
     """Transparent non-AI fallback; never presented as model output."""
     brief = text(brief, "Brief", 12000, True)
     start = iso_date(start_date)
@@ -87,6 +89,12 @@ def template_plan(brief, start_date):
               ("Delivery", "Execute the agreed deliverables", 24),
               ("Review", "Test deliverables and record evidence", 8),
               ("Handover", "Obtain acceptance and hand over", 4)]
+    if template_id:
+        catalog = json.loads(Path(__file__).with_name("default_templates.json").read_text())
+        selected = next((item for item in catalog if item["id"] == template_id), None)
+        if selected is None:
+            raise ValueError("Unknown project template.")
+        titles = [(row["section"], row["title"], row["hours"]) for row in selected["tasks"]]
     rows = []
     for index, (section, title, hours) in enumerate(titles):
         rows.append({"id": f"t{index + 1}", "section": section, "title": title, "hours": hours,

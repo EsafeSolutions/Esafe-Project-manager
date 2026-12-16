@@ -65,15 +65,17 @@ function enrich(db: DB, p: Project): Project {
     percent_complete: tasks.length ? Math.round((done / tasks.length) * 100) : 0,
   }
 }
-export const session = reactive<{ boot: Boot | null }>({ boot: null })
+export const session = reactive<{ boot: Boot | null; company: string }>({ boot: null, company: '' })
 export const api = {
   async bootstrap(): Promise<Boot> {
     return isPreview ? structuredClone(sampleBoot) : call('bootstrap')
   },
   async projects(): Promise<Project[]> {
-    if (!isPreview) return call('list_projects')
+    if (!isPreview) return call('list_projects', { company: session.company || undefined })
     const db = readDB()
-    return db.projects.map((p) => enrich(db, p))
+    return db.projects
+      .filter((p) => !session.company || p.company === session.company)
+      .map((p) => enrich(db, p))
   },
   async detail(name: string): Promise<{ project: Project; tasks: Task[]; can_write: boolean }> {
     if (!isPreview) return call('project_detail', { name })
@@ -88,8 +90,13 @@ export const api = {
   },
   async myTasks(): Promise<Task[]> {
     return isPreview
-      ? readDB().tasks.filter((t) => t.esafe_owner === sampleBoot.user)
-      : call('my_tasks')
+      ? readDB().tasks.filter(
+          (t) =>
+            t.esafe_owner === sampleBoot.user &&
+            (!session.company ||
+              readDB().projects.some((p) => p.name === t.project && p.company === session.company)),
+        )
+      : call('my_tasks', { company: session.company || undefined })
   },
   async listTasks(
     filters: {
@@ -101,11 +108,13 @@ export const api = {
       page_length?: number
     } = {},
   ): Promise<TaskPage> {
-    if (!isPreview) return call('list_tasks', filters)
+    if (!isPreview) return call('list_tasks', { ...filters, company: session.company || undefined })
     const start = filters.start || 0,
       page_length = filters.page_length || 100
     const tasks = readDB().tasks.filter(
       (t) =>
+        (!session.company ||
+          readDB().projects.some((p) => p.name === t.project && p.company === session.company)) &&
         (filters.scope === 'all' || t.esafe_owner === sampleBoot.user) &&
         (!filters.project || t.project === filters.project) &&
         (!filters.search || t.subject.toLowerCase().includes(filters.search.toLowerCase())) &&
@@ -193,10 +202,11 @@ export const api = {
     start_date: string,
     company: string,
     engine: 'Template' | 'OpenAI',
+    template_id = '',
   ): Promise<Draft> {
-    if (!isPreview) return call('preview_plan', { brief, start_date, company, engine }, true)
+    if (!isPreview) return call('preview_plan', { brief, start_date, company, engine, template_id }, true)
     if (engine === 'OpenAI') throw new Error('AI is available only on a configured Frappe site.')
-    const plan = templatePlan(brief, start_date),
+    const plan = templatePlan(brief, start_date, template_id),
       error = validatePlan(plan)
     if (error) throw new Error(error)
     const name = crypto.randomUUID(),

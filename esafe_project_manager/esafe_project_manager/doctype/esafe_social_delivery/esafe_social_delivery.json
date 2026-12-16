@@ -1,0 +1,99 @@
+{
+  "doctype": "DocType",
+  "name": "ESAFE Social Delivery",
+  "module": "ESAFE Project Manager",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "fields": [
+    {
+      "fieldname": "client",
+      "label": "Client",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Client",
+      "reqd": 1
+    },
+    {
+      "fieldname": "connection",
+      "label": "Connection",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Connection",
+      "reqd": 1
+    },
+    {
+      "fieldname": "post",
+      "label": "Post",
+      "fieldtype": "Link",
+      "options": "ESAFE Social Post",
+      "reqd": 1
+    },
+    {
+      "fieldname": "requested_by",
+      "label": "Requested By",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "request_key",
+      "label": "Request Key",
+      "fieldtype": "Data",
+      "unique": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "run_at",
+      "label": "Run At",
+      "fieldtype": "Datetime",
+      "reqd": 1
+    },
+    {
+      "fieldname": "state",
+      "label": "State",
+      "fieldtype": "Select",
+      "options": "Queued\nSending\nProcessing\nPublished\nFailed\nNeeds review\nCancelled\nAwaiting creator",
+      "default": "Queued"
+    },
+    {
+      "fieldname": "payload",
+      "label": "Payload",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "remote_id",
+      "label": "Remote Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "remote_url",
+      "label": "Remote Url",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "last_error",
+      "label": "Last Error",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "attempts",
+      "label": "Attempts",
+      "fieldtype": "Int",
+      "default": "0"
+    }
+  ],
+  "field_order": [
+    "client",
+    "connection",
+    "post",
+    "requested_by",
+    "request_key",
+    "run_at",
+    "state",
+    "payload",
+    "remote_id",
+    "remote_url",
+    "last_error",
+    "attempts"
+  ],
+  "permissions": []
+}
